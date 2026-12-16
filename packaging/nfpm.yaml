@@ -1,0 +1,31 @@
+# nFPM configuration used by buildscripts/package.sh to build the .deb/.rpm/.apk
+# packages of MinIO Console. Layout follows systemd/console.service:
+#   /usr/local/bin/console
+#   /lib/systemd/system/console.service
+# The variables below are exported by buildscripts/package.sh.
+name: console
+arch: ${PKG_ARCH}
+platform: linux
+version: ${PKG_VERSION}
+release: ""
+section: ""
+priority: optional
+maintainer: MinIO Development <dev@minio.io>
+description: |
+  MinIO Console is a graphical user interface for MinIO.
+  It provides a web based interface to manage MinIO deployments.
+vendor: MinIO, Inc.
+homepage: https://min.io
+license: AGPLv3
+rpm:
+  group: Applications/File
+contents:
+  - src: ${PKG_BINARY}
+    dst: /usr/local/bin/console
+    expand: true
+    file_info:
+      mode: 0755
+  - src: systemd/console.service
+    dst: /lib/systemd/system/console.service
+    file_info:
+      mode: 0644

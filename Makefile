@@ -28,6 +28,10 @@ fmt:
 crosscompile:
 	@(env bash $(PWD)/cross-compile.sh $(arg1))
 
+.PHONY: package
+package: ## build console binaries and deb/rpm/apk packages into ./dist
+	@(env bash $(PWD)/buildscripts/package.sh)
+
 lint:
 	@echo "Running $@ check"
 	@GO111MODULE=on ${GOPATH}/bin/golangci-lint cache clean
